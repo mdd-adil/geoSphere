@@ -10,9 +10,13 @@ html,
 body,
 #root {
   height: 100%;
+  width: 100%;
+  max-width: 100%;
 }
 
 body {
+  margin: 0;
+  overflow-x: hidden;
   @apply bg-void-950 text-slate-200 font-sans antialiased;
   background-image:
     radial-gradient(circle at 15% 10%, rgba(63, 215, 255, 0.06), transparent 40%),

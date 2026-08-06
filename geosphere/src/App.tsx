@@ -61,7 +61,7 @@ export default function App() {
 
   return (
     <div
-      className={`flex h-screen flex-col gap-3 p-3 ${fullscreen ? 'fixed inset-0 z-50 bg-void-950' : ''}`}
+      className={`flex h-screen w-full max-w-full flex-col gap-3 overflow-x-hidden p-3 ${fullscreen ? 'fixed inset-0 z-50 bg-void-950' : ''}`}
       onKeyDown={(e) => {
         if (e.key === '/' ) { e.preventDefault(); }
         if (e.key === 'Escape') graph.setSelectedNodeId(null);
@@ -83,7 +83,7 @@ export default function App() {
         onToggleShortcuts={() => setShowShortcuts((v) => !v)}
       />
 
-      <div className="flex min-h-0 flex-1 gap-3">
+      <div className="flex min-h-0 min-w-0 flex-1 gap-3">
         {/* Left rail */}
         <AnimatePresence initial={false}>
           {leftOpen && (
@@ -112,7 +112,7 @@ export default function App() {
         </AnimatePresence>
 
         {/* Center: graph + timeline */}
-        <div className="flex min-h-0 flex-1 flex-col gap-3">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
           <div className="relative min-h-0 flex-1">
             <div className="glass-panel relative h-full w-full overflow-hidden">
               <ForceGraph
