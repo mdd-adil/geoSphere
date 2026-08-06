@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GeoSphere photo icon">
+  <rect width="64" height="64" rx="14" fill="#07111f"/>
+  <rect x="8" y="10" width="48" height="44" rx="10" fill="#0d2038" stroke="#3fd7ff" stroke-width="2"/>
+  <circle cx="24" cy="26" r="7" fill="#3fd7ff"/>
+  <path d="M16 42l10-10 8 8 8-12 12 16H16z" fill="#7c4dff"/>
+  <circle cx="47" cy="20" r="4" fill="#fef3c7"/>
+</svg>
