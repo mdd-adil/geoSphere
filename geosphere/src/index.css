@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-void-950 text-slate-200 font-sans antialiased;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(63, 215, 255, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(160, 107, 255, 0.06), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #243040;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334154;
+}
+
+.glass {
+  @apply bg-void-900/70 border border-white/[0.06] backdrop-blur-xl;
+}
+
+.glass-panel {
+  @apply glass rounded-2xl shadow-panel;
+}
+
+.hairline {
+  @apply border-white/[0.06];
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-glow {
+  text-shadow: 0 0 18px currentColor;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #3fd7ff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
