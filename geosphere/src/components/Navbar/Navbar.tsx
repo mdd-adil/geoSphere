@@ -9,6 +9,7 @@ interface NavbarProps {
   onImportJSON: (file: File) => void;
   onReset: () => void;
   onFitToScreen: () => void;
+  onScreenshot: () => void;
   onToggleShortcuts: () => void;
   liveNodeCount: number;
 }
@@ -18,6 +19,7 @@ export function Navbar({
   onImportJSON,
   onReset,
   onFitToScreen,
+  onScreenshot,
   onToggleShortcuts,
   liveNodeCount,
 }: NavbarProps) {
@@ -51,6 +53,7 @@ export function Navbar({
 
       <div className="flex items-center gap-1.5">
         <NavIconButton icon={Keyboard} label="Keyboard shortcuts" onClick={onToggleShortcuts} />
+        <NavIconButton icon={Camera} label="Screenshot export" onClick={onScreenshot} />
         <NavIconButton icon={Maximize2} label="Fit to screen" onClick={onFitToScreen} />
         <NavIconButton icon={Download} label="Export JSON" onClick={onExportJSON} />
         

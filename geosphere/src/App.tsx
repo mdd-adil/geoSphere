@@ -11,7 +11,7 @@ import { AnalyticsPanel } from './components/Analytics/AnalyticsPanel';
 import { EventSimulator } from './components/Analytics/EventSimulator';
 import { Legend } from './components/Legend/Legend';
 import { useGraphData, SIMULATION_EVENTS } from './hooks/useGraphData';
-import { exportGraphAsJSON, parseGraphJSON } from './utils/export';
+import { exportGraphAsJSON, exportSvgAsPng } from './utils/export';
 import type { StakeholderType } from './types';
 
 type ColorMode = 'type' | 'cluster' | 'risk';
@@ -48,8 +48,11 @@ export default function App() {
   const handleImport = async (file: File) => {
     const text = await file.text();
     try {
-      const dataset = parseGraphJSON(text);
-      graph.importDataset(dataset);
+      const parsed = JSON.parse(text);
+      if (!Array.isArray(parsed.nodes) || !Array.isArray(parsed.edges)) {
+        throw new Error('Invalid GeoSphere dataset: expected { nodes: [], edges: [] }');
+      }
+      graph.importDataset(parsed);
     } catch (err) {
       console.error(err);
       alert('Could not import this file — expected a GeoSphere JSON export.');
@@ -73,6 +76,10 @@ export default function App() {
         onImportJSON={handleImport}
         onReset={graph.resetGraph}
         onFitToScreen={() => graphRef.current?.fitToScreen()}
+        onScreenshot={() => {
+          const svg = graphRef.current?.getSvgElement();
+          if (svg) exportSvgAsPng(svg);
+        }}
         onToggleShortcuts={() => setShowShortcuts((v) => !v)}
       />
 
